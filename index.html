@@ -2,19 +2,19 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>tubasa82ytplot // ARCADE</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:sans-serif;background:radial-gradient(circle at top,#1a1b3a 0%,#090a10 70%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:14px}
-.card{width:100%;max-width:460px;background:rgba(20,22,36,.88);border:1px solid rgba(99,102,241,.45);border-radius:22px;padding:20px;box-shadow:0 0 35px rgba(88,101,242,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:radial-gradient(circle at top,#1a1b3a 0%,#090a10 70%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px}
+.card{width:100%;max-width:460px;background:rgba(20,22,36,.9);border:1px solid rgba(99,102,241,.45);border-radius:22px;padding:20px;box-shadow:0 0 35px rgba(88,101,242,.25)}
 .prof{text-align:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:14px}
-.av{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#5865f2,#ff007f);display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid #fff;margin-bottom:6px}
-.prof h1{font-size:1.3rem;color:#fff;margin-bottom:4px}
+.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#5865f2,#ff007f);display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid #fff;margin-bottom:6px}
+.prof h1{font-size:1.3rem;margin-bottom:4px}
 .prof p{font-size:.78rem;color:#94a3b8}
 .dc-wrap{margin-top:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .dc-btn{padding:8px 12px;background:#5865f2;color:#fff;text-decoration:none;border-radius:10px;font-size:.75rem;font-weight:bold;border:none;cursor:pointer}
-.dc-copy{background:rgba(255,255,255,.12)}
+.dc-copy{background:rgba(255,255,255,.15)}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:14px;background:rgba(0,0,0,.4);padding:4px;border-radius:12px}
 .tab{background:transparent;color:#94a3b8;border:none;padding:9px 2px;border-radius:8px;font-size:.7rem;font-weight:bold;cursor:pointer}
 .tab.active{background:#5865f2;color:#fff}
@@ -24,10 +24,10 @@ body{font-family:sans-serif;background:radial-gradient(circle at top,#1a1b3a 0%,
 .btn-g{background:#10b981}
 .btn-w{width:100%}
 .gbox{background:rgba(10,12,20,.9);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;margin:10px 0;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.ur{color:#ffd700;font-size:1.25rem}.ssr{color:#f472b6;font-size:1.15rem}.sr{color:#38bdf8}.r{color:#4ade80}.n{color:#94a3b8}
-canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:1px solid rgba(99,102,241,.5);touch-action:none}
+.ur{color:#ffd700;font-size:1.2rem}.ssr{color:#f472b6;font-size:1.1rem}.sr{color:#38bdf8}.r{color:#4ade80}.n{color:#94a3b8}
+canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:1px solid rgba(99,102,241,.5)}
 .ctrls{display:flex;justify-content:center;gap:8px;margin-top:8px}
-.cbtn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);padding:12px 16px;border-radius:10px;font-size:1rem;cursor:pointer}
+.cbtn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:10px;font-size:.95rem;cursor:pointer}
 .hud{font-size:.82rem;font-weight:bold;color:#38bdf8;margin-bottom:8px}
 .word{font-size:1.4rem;font-weight:bold;letter-spacing:2px;margin:12px 0;color:#00f5d4}
 .inp{width:100%;padding:9px;font-size:.85rem;border-radius:8px;border:1px solid #3f4147;background:rgba(0,0,0,.5);color:#fff;margin-bottom:6px;outline:none}
@@ -57,13 +57,13 @@ canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:
   </div>
   <div id="gacha" class="sec active">
     <div class="hud">CYBER GACHA</div>
-    <div class="gbox" id="gres"><p style="color:#64748b">タップしてガチャを引こう！</p></div>
+    <div class="gbox" id="gres"><p style="color:#64748b">ボタンを押してガチャを引こう！</p></div>
     <div style="font-size:.75rem;color:#94a3b8">回数: <span id="gcnt">0</span>回</div>
     <button type="button" class="btn" onclick="runGacha(1)">1回引く</button>
     <button type="button" class="btn btn-g" onclick="runGacha(10)">10連ガチャ</button>
   </div>
   <div id="tetris" class="sec">
-    <div class="hud">SCORE: <span id="tscr">0</span></div>
+    <div class="hud">SCORE: <span id="tscr">0</span>（矢印キー・ボタンで操作）</div>
     <canvas id="tc" width="200" height="320"></canvas>
     <div class="ctrls">
       <button type="button" class="cbtn" onclick="mvT(-1)">◀</button>
@@ -74,7 +74,7 @@ canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:
     <button type="button" class="btn" onclick="stT()">スタート</button>
   </div>
   <div id="breakout" class="sec">
-    <div class="hud">SCORE: <span id="bscr">0</span>（画面タップ/マウスで移動）</div>
+    <div class="hud">SCORE: <span id="bscr">0</span>（マウス移動でバー操作）</div>
     <canvas id="bc" width="280" height="300"></canvas>
     <button type="button" class="btn" onclick="stB()">スタート</button>
   </div>
@@ -104,9 +104,8 @@ canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:
 </div>
 <script>
 function goTab(id,b){
-  var s=document.querySelectorAll('.sec'),t=document.querySelectorAll('.tab');
-  for(var i=0;i<s.length;i++)s[i].classList.remove('active');
-  for(var j=0;j<t.length;j++)t[j].classList.remove('active');
+  document.querySelectorAll('.sec').forEach(function(e){e.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(e){e.classList.remove('active');});
   document.getElementById(id).classList.add('active');
   b.classList.add('active');
 }
@@ -138,8 +137,7 @@ function runGacha(n){
 var tc=document.getElementById('tc'),tx=tc.getContext('2d');
 tx.scale(20,20);
 var cols=[null,'#ff007f','#ffd700','#00f5d4','#38bdf8','#a855f7','#fb923c','#4ade80'];
-var ar=[];
-for(var r=0;r<16;r++)ar.push(new Array(10).fill(0));
+var ar=Array.from({length:16},function(){return new Array(10).fill(0);});
 var pl={pos:{x:3,y:0},m:null,s:0},dc=0,lt=0,tq=null;
 
 function mkP(t){
@@ -152,57 +150,37 @@ function mkP(t){
   return [[7,7,0],[0,7,7],[0,0,0]];
 }
 function drM(m,o){
-  for(var y=0;y<m.length;y++){
-    for(var x=0;x<m[y].length;x++){
-      if(m[y][x]){tx.fillStyle=cols[m[y][x]];tx.fillRect(x+o.x+.05,y+o.y+.05,.88,.88);}
-    }
-  }
+  for(var y=0;y<m.length;y++)for(var x=0;x<m[y].length;x++)if(m[y][x]){tx.fillStyle=cols[m[y][x]];tx.fillRect(x+o.x+.05,y+o.y+.05,.88,.88);}
 }
 function htT(a,p){
-  for(var y=0;y<p.m.length;y++){
-    for(var x=0;x<p.m[y].length;x++){
-      if(p.m[y][x]!==0&&(a[y+p.pos.y]&&a[y+p.pos.y][x+p.pos.x])!==0)return true;
-    }
-  }
+  for(var y=0;y<p.m.length;y++)for(var x=0;x<p.m[y].length;x++)if(p.m[y][x]!==0&&(a[y+p.pos.y]&&a[y+p.pos.y][x+p.pos.x])!==0)return true;
   return false;
 }
 function mgT(a,p){
-  for(var y=0;y<p.m.length;y++){
-    for(var x=0;x<p.m[y].length;x++){
-      if(p.m[y][x])a[y+p.pos.y][x+p.pos.x]=p.m[y][x];
-    }
-  }
+  for(var y=0;y<p.m.length;y++)for(var x=0;x<p.m[y].length;x++)if(p.m[y][x])a[y+p.pos.y][x+p.pos.x]=p.m[y][x];
 }
 function swT(){
   outer:for(var y=ar.length-1;y>=0;y--){
     for(var x=0;x<ar[y].length;x++)if(ar[y][x]===0)continue outer;
-    ar.splice(y,1);
-    ar.unshift(new Array(10).fill(0));
-    y++;
-    pl.s+=100;
-    document.getElementById('tscr').textContent=pl.s;
+    ar.unshift(ar.splice(y,1)[0].fill(0));
+    y++;pl.s+=100;document.getElementById('tscr').textContent=pl.s;
   }
 }
 function rsT(){
   var p='ILJOTSZ';
   pl.m=mkP(p.charAt(Math.floor(Math.random()*p.length)));
   pl.pos={x:3,y:0};
-  if(htT(ar,pl)){
-    for(var y=0;y<ar.length;y++)ar[y].fill(0);
-    pl.s=0;document.getElementById('tscr').textContent=0;
-  }
+  if(htT(ar,pl)){ar.forEach(function(r){r.fill(0);});pl.s=0;document.getElementById('tscr').textContent=0;}
 }
-function dpT(){
-  if(!pl.m)return;
-  pl.pos.y++;
-  if(htT(ar,pl)){pl.pos.y--;mgT(ar,pl);rsT();swT();}
-  dc=0;
-}
+function dpT(){if(!pl.m)return;pl.pos.y++;if(htT(ar,pl)){pl.pos.y--;mgT(ar,pl);rsT();swT();}dc=0;}
 function mvT(d){if(pl.m){pl.pos.x+=d;if(htT(ar,pl))pl.pos.x-=d;}}
 function rtT(){
-  if(!pl.m)return;
-  var m=pl.m;
+  if(!pl.m)return;var m=pl.m;
   for(var y=0;y<m.length;y++)for(var x=0;x<y;x++){var tmp=m[x][y];m[x][y]=m[y][x];m[y][x]=tmp;}
-  for(var i=0;i<m.length;i++)m[i].reverse();
-  if(htT(ar,pl)){
-    for(var j=0;j<m.length;j++)m[j].reverse();
+  m.forEach(function(r){r.reverse();});
+  if(htT(ar,pl)){m.forEach(function(r){r.reverse();});for(var y2=0;y2<m.length;y2++)for(var x2=0;x2<y2;x2++){var tmp2=m[x2][y2];m[x2][y2]=m[y2][x2];m[y2][x2]=tmp2;}}
+}
+function lpT(t){
+  if(!t)t=0;dc+=t-lt;lt=t;if(dc>550)dpT();
+  tx.fillStyle='#090a10';tx.fillRect(0,0,tc.width,tc.height);
+  drM(ar,{x:0,y:0});if(pl.m)drM(pl.m,pl.pos);
