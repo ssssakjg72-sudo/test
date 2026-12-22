@@ -2,46 +2,55 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>tubasa82ytplot // ARCADE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>tubasa82ytplot // PRO ARCADE</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:sans-serif;background:radial-gradient(circle at top,#1a1b3a 0%,#090a10 70%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px}
-.card{width:100%;max-width:460px;background:rgba(20,22,36,.9);border:1px solid rgba(99,102,241,.45);border-radius:22px;padding:20px;box-shadow:0 0 35px rgba(88,101,242,.25)}
-.prof{text-align:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:14px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Meiryo,sans-serif;background:radial-gradient(circle at top,#1e1b4b 0%,#090a10 75%);color:#fff;min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:12px}
+.card{width:100%;max-width:480px;background:rgba(18,20,34,.94);border:1px solid rgba(99,102,241,.5);border-radius:22px;padding:18px;box-shadow:0 0 40px rgba(88,101,242,.3)}
+.prof{text-align:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:14px;position:relative}
+.snd-btn{position:absolute;top:0;right:0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:6px 10px;border-radius:8px;font-size:.72rem;cursor:pointer}
 .av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#5865f2,#ff007f);display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid #fff;margin-bottom:6px}
-.prof h1{font-size:1.3rem;margin-bottom:4px}
+.prof h1{font-size:1.25rem;margin-bottom:4px}
 .prof p{font-size:.78rem;color:#94a3b8}
 .dc-wrap{margin-top:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .dc-btn{padding:8px 12px;background:#5865f2;color:#fff;text-decoration:none;border-radius:10px;font-size:.75rem;font-weight:bold;border:none;cursor:pointer}
 .dc-copy{background:rgba(255,255,255,.15)}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:14px;background:rgba(0,0,0,.4);padding:4px;border-radius:12px}
-.tab{background:transparent;color:#94a3b8;border:none;padding:9px 2px;border-radius:8px;font-size:.7rem;font-weight:bold;cursor:pointer}
-.tab.active{background:#5865f2;color:#fff}
+.tabs{display:flex;overflow-x:auto;gap:4px;margin-bottom:14px;background:rgba(0,0,0,.45);padding:5px;border-radius:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:transparent;color:#94a3b8;border:none;padding:9px 8px;border-radius:8px;font-size:.72rem;font-weight:bold;cursor:pointer;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,#5865f2,#8b5cf6);color:#fff}
 .sec{display:none;text-align:center}
 .sec.active{display:block}
-.btn{background:#5865f2;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-size:.85rem;font-weight:bold;cursor:pointer;margin-top:10px}
-.btn-g{background:#10b981}
+.btn{background:linear-gradient(135deg,#5865f2,#6366f1);color:#fff;border:none;padding:11px 16px;border-radius:10px;font-size:.88rem;font-weight:bold;cursor:pointer;margin-top:10px;min-height:42px}
+.btn-g{background:linear-gradient(135deg,#10b981,#059669)}
 .btn-w{width:100%}
-.gbox{background:rgba(10,12,20,.9);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;margin:10px 0;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.ur{color:#ffd700;font-size:1.2rem}.ssr{color:#f472b6;font-size:1.1rem}.sr{color:#38bdf8}.r{color:#4ade80}.n{color:#94a3b8}
-canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:1px solid rgba(99,102,241,.5)}
-.ctrls{display:flex;justify-content:center;gap:8px;margin-top:8px}
-.cbtn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:10px;font-size:.95rem;cursor:pointer}
+.gbox{background:rgba(10,12,20,.92);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;margin:10px 0;min-height:115px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.ur{color:#ffd700;text-shadow:0 0 10px #ffd700;font-size:1.2rem}.ssr{color:#f472b6;font-size:1.1rem}.sr{color:#38bdf8}.r{color:#4ade80}.n{color:#94a3b8}
+canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:1px solid rgba(99,102,241,.5);max-width:100%;touch-action:none}
+.ctrls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;max-width:280px;margin-left:auto;margin-right:auto}
+.cbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:14px 0;border-radius:12px;font-size:1.1rem;font-weight:bold;cursor:pointer}
+.cbtn:active{background:#5865f2}
 .hud{font-size:.82rem;font-weight:bold;color:#38bdf8;margin-bottom:8px}
-.word{font-size:1.4rem;font-weight:bold;letter-spacing:2px;margin:12px 0;color:#00f5d4}
-.inp{width:100%;padding:9px;font-size:.85rem;border-radius:8px;border:1px solid #3f4147;background:rgba(0,0,0,.5);color:#fff;margin-bottom:6px;outline:none}
-.tinp{text-align:center;font-size:1rem;border:2px solid #5865f2}
-.wh-box{text-align:left;background:rgba(0,0,0,.25);padding:10px;border-radius:10px;margin-bottom:6px}
-.wh-lbl{font-size:.7rem;color:#94a3b8;display:block;margin-bottom:3px}
+.hi{color:#ffd700;margin-left:6px}
+.word{font-size:1.45rem;font-weight:bold;letter-spacing:2px;margin:12px 0;color:#00f5d4}
+.inp{width:100%;padding:10px;font-size:16px;border-radius:10px;border:1px solid #3f4147;background:rgba(0,0,0,.55);color:#fff;margin-bottom:8px;outline:none}
+.inp:focus{border-color:#00f5d4}
+.tinp{text-align:center;border:2px solid #5865f2}
+.clk-pad{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#5865f2,#312e81);border:3px solid #00f5d4;color:#fff;font-size:1.2rem;font-weight:bold;cursor:pointer;margin:12px auto;display:flex;align-items:center;justify-content:center;box-shadow:0 0 25px rgba(0,245,212,.4);touch-action:manipulation}
+.clk-pad:active{transform:scale(.92)}
+.wh-box{text-align:left;background:rgba(0,0,0,.3);padding:10px;border-radius:10px;margin-bottom:6px}
+.wh-lbl{font-size:.72rem;color:#94a3b8;display:block;margin-bottom:3px}
+.wh-row{display:flex;gap:8px;align-items:center}
 </style>
 </head>
 <body>
 <div class="card">
   <div class="prof">
+    <button type="button" class="snd-btn" id="snd-btn" onclick="toggleSnd()">🔊 音: ON</button>
     <div class="av">⚡</div>
     <h1>tubasa82ytplot</h1>
-    <p>CREATOR // GAMER // DEVELOPER</p>
+    <p>CREATOR // GAMER // PRO ARCADE</p>
     <div class="dc-wrap">
       <a class="dc-btn" href="https://discord.com" target="_blank" rel="noopener">💬 Webプロフィール</a>
       <a class="dc-btn" href="discord://-/users/1441346354432708658">📱 アプリで開く</a>
@@ -53,17 +62,18 @@ canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:
     <button type="button" class="tab" onclick="goTab('tetris',this)">🧱パズル</button>
     <button type="button" class="tab" onclick="goTab('breakout',this)">🏓ブロック</button>
     <button type="button" class="tab" onclick="goTab('typing',this)">⌨️タイピング</button>
+    <button type="button" class="tab" onclick="goTab('clicker',this)">⚡連打</button>
     <button type="button" class="tab" onclick="goTab('webhook',this)">📡Webhook</button>
   </div>
   <div id="gacha" class="sec active">
-    <div class="hud">CYBER GACHA</div>
-    <div class="gbox" id="gres"><p style="color:#64748b">ボタンを押してガチャを引こう！</p></div>
-    <div style="font-size:.75rem;color:#94a3b8">回数: <span id="gcnt">0</span>回</div>
+    <div class="hud">CYBER GACHA <span class="hi">UR: <span id="ur-cnt">0</span>体</span></div>
+    <div class="gbox" id="gres"><p style="color:#64748b">タップしてガチャを引こう！</p></div>
+    <div style="font-size:.75rem;color:#94a3b8">累計: <span id="gcnt">0</span>回</div>
     <button type="button" class="btn" onclick="runGacha(1)">1回引く</button>
     <button type="button" class="btn btn-g" onclick="runGacha(10)">10連ガチャ</button>
   </div>
   <div id="tetris" class="sec">
-    <div class="hud">SCORE: <span id="tscr">0</span>（矢印キー・ボタンで操作）</div>
+    <div class="hud">SCORE: <span id="tscr">0</span> <span class="hi">BEST: <span id="thi">0</span></span></div>
     <canvas id="tc" width="200" height="320"></canvas>
     <div class="ctrls">
       <button type="button" class="cbtn" onclick="mvT(-1)">◀</button>
@@ -74,27 +84,37 @@ canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:
     <button type="button" class="btn" onclick="stT()">スタート</button>
   </div>
   <div id="breakout" class="sec">
-    <div class="hud">SCORE: <span id="bscr">0</span>（マウス移動でバー操作）</div>
+    <div class="hud">LV.<span id="blv">1</span> // SCORE: <span id="bscr">0</span> <span class="hi">BEST: <span id="bhi">0</span></span></div>
     <canvas id="bc" width="280" height="300"></canvas>
-    <button type="button" class="btn" onclick="stB()">スタート</button>
+    <button type="button" class="btn" onclick="stB()">スタート（指/マウス操作）</button>
   </div>
   <div id="typing" class="sec">
-    <div class="hud">残り: <span id="ttime">30</span>秒 | SCORE: <span id="tyscr">0</span></div>
+    <div class="hud">残り: <span id="ttime">30</span>秒 | SCORE: <span id="tyscr">0</span> <span class="hi">BEST: <span id="tyhi">0</span></span></div>
     <div class="word" id="tword">READY?</div>
-    <input type="text" id="tinp" class="inp tinp" placeholder="ここに入力" disabled>
+    <input type="text" id="tinp" class="inp tinp" placeholder="ここに入力" disabled autocomplete="off" autocapitalize="off">
     <button type="button" class="btn" onclick="stTy()">スタート</button>
   </div>
+  <div id="clicker" class="sec">
+    <div class="hud">10秒連打 // SCORE: <span id="cscr">0</span> <span class="hi">BEST: <span id="chi">0</span></span></div>
+    <div style="font-size:.85rem;color:#94a3b8">残り時間: <span id="ctime">10.0</span> 秒</div>
+    <div class="clk-pad" id="cpad" onclick="hitClk()">TAP!</div>
+    <button type="button" class="btn" onclick="rstClk()">リセット</button>
+  </div>
   <div id="webhook" class="sec">
-    <div class="hud">WEBHOOK SENDER</div>
+    <div class="hud">WEBH00K SENDER</div>
     <div class="wh-box">
       <label class="wh-lbl">Webhook URL（必須）</label>
       <input type="url" id="wh-url" class="inp" placeholder="https://discord.com...">
-      <label class="wh-lbl">送信者名（任意）</label>
-      <input type="text" id="wh-name" class="inp" placeholder="例: お知らせBot">
+      <div class="wh-row">
+        <div style="flex:1"><label class="wh-lbl">送信者名（任意）</label><input type="text" id="wh-name" class="inp" placeholder="例: お知らせBot"></div>
+        <div style="flex:1"><label class="wh-lbl">アイコンURL（任意）</label><input type="url" id="wh-av" class="inp" placeholder="https://..."></div>
+      </div>
       <label class="wh-lbl">メッセージ本文</label>
       <textarea id="wh-msg" class="inp" rows="2" placeholder="送りたいメッセージ..."></textarea>
-      <label class="wh-lbl">埋め込みタイトル（任意）</label>
-      <input type="text" id="wh-et" class="inp" placeholder="タイトル">
+      <div class="wh-row">
+        <div style="flex:2"><label class="wh-lbl">埋め込みタイトル（任意）</label><input type="text" id="wh-et" class="inp" placeholder="タイトル"></div>
+        <div style="flex:1"><label class="wh-lbl">枠線色</label><input type="color" id="wh-col" value="#5865f2" style="width:100%;height:36px;border:none;background:none;cursor:pointer"></div>
+      </div>
       <label class="wh-lbl">埋め込み説明文（任意）</label>
       <textarea id="wh-ed" class="inp" rows="2" placeholder="詳しい内容..."></textarea>
     </div>
@@ -102,85 +122,26 @@ canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:
     <div id="wh-res" style="margin-top:6px;font-size:.8rem;font-weight:bold"></div>
   </div>
 </div>
+
 <script>
-function goTab(id,b){
-  document.querySelectorAll('.sec').forEach(function(e){e.classList.remove('active');});
-  document.querySelectorAll('.tab').forEach(function(e){e.classList.remove('active');});
-  document.getElementById(id).classList.add('active');
-  b.classList.add('active');
+var sndOn=true,actx=null;
+function beep(f,d){
+  if(!sndOn)return;
+  try{
+    if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    var o=actx.createOscillator(),g=actx.createGain();
+    o.frequency.value=f;g.gain.value=0.05;
+    o.connect(g);g.connect(actx.destination);
+    o.start();o.stop(actx.currentTime+d);
+  }catch(e){}
 }
-function copyDc(){
-  navigator.clipboard.writeText('1441346354432708658');
-  alert('ID (1441346354432708658) をコピーしました！');
+function toggleSnd(){
+  sndOn=!sndOn;
+  document.getElementById('snd-btn').textContent=sndOn?'🔊 音: ON':'🔇 音: OFF';
 }
-
-var gc=0;
-var gi=[
-  {r:"UR【神引き】",n:"量子PC＆超大吉！",p:3,c:"ur"},
-  {r:"SSR【超激レア】",n:"光るキーボード＆大吉！",p:12,c:"ssr"},
-  {r:"SR【激レア】",n:"ヘッドセット＆中吉！",p:25,c:"sr"},
-  {r:"R【レア】",n:"エナドリ＆吉",p:30,c:"r"},
-  {r:"N【ノーマル】",n:"石ころ＆末吉",p:30,c:"n"}
-];
-function runGacha(n){
-  var h=n>1?'<div style="text-align:left;font-size:.76rem;width:100%">':'';
-  for(var k=0;k<n;k++){
-    gc++;
-    var x=Math.random()*100,sum=0,res=gi[4];
-    for(var i=0;i<gi.length;i++){sum+=gi[i].p;if(x<sum){res=gi[i];break;}}
-    h+=n>1?'<div><b class="'+res.c+'">'+res.r+'</b>: '+res.n+'</div>':'<b class="'+res.c+'">'+res.r+'</b><div>'+res.n+'</div>';
-  }
-  document.getElementById('gcnt').textContent=gc;
-  document.getElementById('gres').innerHTML=h+(n>1?'</div>':'');
-}
-
-var tc=document.getElementById('tc'),tx=tc.getContext('2d');
-tx.scale(20,20);
-var cols=[null,'#ff007f','#ffd700','#00f5d4','#38bdf8','#a855f7','#fb923c','#4ade80'];
-var ar=Array.from({length:16},function(){return new Array(10).fill(0);});
-var pl={pos:{x:3,y:0},m:null,s:0},dc=0,lt=0,tq=null;
-
-function mkP(t){
-  if(t==='T')return [[0,1,0],[1,1,1],[0,0,0]];
-  if(t==='O')return [[2,2],[2,2]];
-  if(t==='L')return [[0,0,3],[3,3,3],[0,0,0]];
-  if(t==='J')return [[4,0,0],[4,4,4],[0,0,0]];
-  if(t==='I')return [[0,5,0,0],[0,5,0,0],[0,5,0,0],[0,5,0,0]];
-  if(t==='S')return [[0,6,6],[6,6,0],[0,0,0]];
-  return [[7,7,0],[0,7,7],[0,0,0]];
-}
-function drM(m,o){
-  for(var y=0;y<m.length;y++)for(var x=0;x<m[y].length;x++)if(m[y][x]){tx.fillStyle=cols[m[y][x]];tx.fillRect(x+o.x+.05,y+o.y+.05,.88,.88);}
-}
-function htT(a,p){
-  for(var y=0;y<p.m.length;y++)for(var x=0;x<p.m[y].length;x++)if(p.m[y][x]!==0&&(a[y+p.pos.y]&&a[y+p.pos.y][x+p.pos.x])!==0)return true;
-  return false;
-}
-function mgT(a,p){
-  for(var y=0;y<p.m.length;y++)for(var x=0;x<p.m[y].length;x++)if(p.m[y][x])a[y+p.pos.y][x+p.pos.x]=p.m[y][x];
-}
-function swT(){
-  outer:for(var y=ar.length-1;y>=0;y--){
-    for(var x=0;x<ar[y].length;x++)if(ar[y][x]===0)continue outer;
-    ar.unshift(ar.splice(y,1)[0].fill(0));
-    y++;pl.s+=100;document.getElementById('tscr').textContent=pl.s;
-  }
-}
-function rsT(){
-  var p='ILJOTSZ';
-  pl.m=mkP(p.charAt(Math.floor(Math.random()*p.length)));
-  pl.pos={x:3,y:0};
-  if(htT(ar,pl)){ar.forEach(function(r){r.fill(0);});pl.s=0;document.getElementById('tscr').textContent=0;}
-}
-function dpT(){if(!pl.m)return;pl.pos.y++;if(htT(ar,pl)){pl.pos.y--;mgT(ar,pl);rsT();swT();}dc=0;}
-function mvT(d){if(pl.m){pl.pos.x+=d;if(htT(ar,pl))pl.pos.x-=d;}}
-function rtT(){
-  if(!pl.m)return;var m=pl.m;
-  for(var y=0;y<m.length;y++)for(var x=0;x<y;x++){var tmp=m[x][y];m[x][y]=m[y][x];m[y][x]=tmp;}
-  m.forEach(function(r){r.reverse();});
-  if(htT(ar,pl)){m.forEach(function(r){r.reverse();});for(var y2=0;y2<m.length;y2++)for(var x2=0;x2<y2;x2++){var tmp2=m[x2][y2];m[x2][y2]=m[y2][x2];m[y2][x2]=tmp2;}}
-}
-function lpT(t){
-  if(!t)t=0;dc+=t-lt;lt=t;if(dc>550)dpT();
-  tx.fillStyle='#090a10';tx.fillRect(0,0,tc.width,tc.height);
-  drM(ar,{x:0,y:0});if(pl.m)drM(pl.m,pl.pos);
+function getHi(k){try{return Number(localStorage.getItem(k)||0);}catch(e){return 0;}}
+function setHi(k,v){try{if(v>getHi(k))localStorage.setItem(k,v);return getHi(k);}catch(e){return v;}}
+document.getElementById('thi').textContent=getHi('hi_t');
+document.getElementById('bhi').textContent=getHi('hi_b');
+document.getElementById('tyhi').textContent=getHi('hi_ty');
