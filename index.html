@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>tubasa82ytplot // PRO ARCADE</title>
+<title>tubasa82ytplot // ARCADE</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:sans-serif;background:radial-gradient(circle at top,#1e1b4b 0%,#090a10 75%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px}
-.card{width:100%;max-width:480px;background:rgba(18,20,34,.95);border:1px solid rgba(99,102,241,.5);border-radius:22px;padding:18px;box-shadow:0 0 40px rgba(88,101,242,.3)}
+.card{width:100%;max-width:460px;background:rgba(18,20,34,.95);border:1px solid rgba(99,102,241,.5);border-radius:22px;padding:18px;box-shadow:0 0 35px rgba(88,101,242,.3)}
 .prof{text-align:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:14px}
-.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#5865f2,#ff007f);display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid #fff;margin-bottom:6px}
+.av{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#5865f2,#ff007f);display:inline-flex;align-items:center;justify-content:center;font-size:1.7rem;border:2px solid #fff;margin-bottom:6px}
 .prof h1{font-size:1.25rem;margin-bottom:4px}
 .prof p{font-size:.78rem;color:#94a3b8}
 .dc-wrap{margin-top:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
@@ -27,12 +27,7 @@ input[name="nav"]{display:none}
 #t6:checked~.tabs label[for="t6"]{background:linear-gradient(135deg,#5865f2,#8b5cf6);color:#fff}
 
 .sec{display:none;text-align:center}
-#t1:checked~#s1,
-#t2:checked~#s2,
-#t3:checked~#s3,
-#t4:checked~#s4,
-#t5:checked~#s5,
-#t6:checked~#s6{display:block}
+#t1:checked~#s1,#t2:checked~#s2,#t3:checked~#s3,#t4:checked~#s4,#t5:checked~#s5,#t6:checked~#s6{display:block}
 
 .btn{background:linear-gradient(135deg,#5865f2,#6366f1);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-size:.88rem;font-weight:bold;cursor:pointer;margin-top:10px}
 .btn-g{background:linear-gradient(135deg,#10b981,#059669)}
@@ -142,23 +137,23 @@ canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:
 <script>
 function copyId(){
   var id="1441346354432708658";
-  if(navigator.clipboard){navigator.clipboard.writeText(id);}
-  alert("Discord ID: " + id);
+  if(navigator.clipboard)navigator.clipboard.writeText(id);
+  alert("Discord ID: "+id);
 }
 
 var gc=0;
 function gacha(n){
-  var list=Array.of(
+  var list=[
     {r:"UR【神引き】",n:"量子ゲーミングPC＆超大吉！",p:3,c:"ur"},
     {r:"SSR【超激レア】",n:"ネオンキーボード＆大吉！",p:12,c:"ssr"},
     {r:"SR【激レア】",n:"光るヘッドセット＆中吉！",p:25,c:"sr"},
     {r:"R【レア】",n:"エナジードリンク＆吉",p:30,c:"r"},
     {r:"N【ノーマル】",n:"ただのケーブル＆末吉",p:30,c:"n"}
-  );
+  ];
   var h=n>1?'<div style="text-align:left;font-size:.76rem;width:100%">':'';
   for(var k=0;k<n;k++){
-    gc++;var x=Math.random()*100,s=0,res=list.at(4);
-    for(var i=0;i<list.length;i++){s+=list.at(i).p;if(x<s){res=list.at(i);break;}}
+    gc++;var x=Math.random()*100,s=0,res=list[4];
+    for(var i=0;i<list.length;i++){s+=list[i].p;if(x<s){res=list[i];break;}}
     h+=n>1?'<div><b class="'+res.c+'">'+res.r+'</b>: '+res.n+'</div>':'<b class="'+res.c+'">'+res.r+'</b><div>'+res.n+'</div>';
   }
   document.getElementById('gcnt').textContent=gc;
@@ -166,17 +161,22 @@ function gacha(n){
 }
 
 var tc=document.getElementById('tc'),tx=tc.getContext('2d');tx.scale(20,20);
-var cols=Array.of(null,'#ff007f','#ffd700','#00f5d4','#38bdf8','#a855f7','#fb923c','#4ade80');
-var ar=Array.of(),pl={x:3,y:0,m:null,s:0},dc=0,lt=0,tq=null;
-function clrT(){ar=Array.of();for(var y=0;y<16;y++){var r=Array.of();for(var x=0;x<10;x++)r.push(0);ar.push(r);}}
+var cols=[null,'#ff007f','#ffd700','#00f5d4','#38bdf8','#a855f7','#fb923c','#4ade80'];
+var ar=[],pl={x:3,y:0,m:null,s:0},dc=0,lt=0,tq=null;
+function clrT(){ar=[];for(var y=0;y<16;y++){var r=[];for(var x=0;x<10;x++)r.push(0);ar.push(r);}}
 clrT();
 function mkP(t){
-  if(t==='T')return Array.of(Array.of(0,1,0),Array.of(1,1,1),Array.of(0,0,0));
-  if(t==='O')return Array.of(Array.of(2,2),Array.of(2,2));
-  if(t==='L')return Array.of(Array.of(0,0,3),Array.of(3,3,3),Array.of(0,0,0));
-  if(t==='J')return Array.of(Array.of(4,0,0),Array.of(4,4,4),Array.of(0,0,0));
-  if(t==='I')return Array.of(Array.of(0,5,0,0),Array.of(0,5,0,0),Array.of(0,5,0,0),Array.of(0,5,0,0));
-  if(t==='S')return Array.of(Array.of(0,6,6),Array.of(6,6,0),Array.of(0,0,0));
-  return Array.of(Array.of(7,7,0),Array.of(0,7,7),Array.of(0,0,0));
+  if(t==='T')return [[0,1,0],[1,1,1],[0,0,0]];
+  if(t==='O')return [[2,2],[2,2]];
+  if(t==='L')return [[0,0,3],[3,3,3],[0,0,0]];
+  if(t==='J')return [[4,0,0],[4,4,4],[0,0,0]];
+  if(t==='I')return [[0,5,0,0],[0,5,0,0],[0,5,0,0],[0,5,0,0]];
+  if(t==='S')return [[0,6,6],[6,6,0],[0,0,0]];
+  return [[7,7,0],[0,7,7],[0,0,0]];
 }
-function drM(m,ox,oy){for(var y=0;y<m.length;y++)for(var x=0;x<m.at(y).length;x++){var v=m.at(y).at(x);if(v){tx.fillStyle=cols.at(v);tx.fillRect(x+ox+.05,y+oy+.05,.88,.88);}}}
+function drM(m,ox,oy){for(var y=0;y<m.length;y++)for(var x=0;x<m[y].length;x++)if(m[y][x]){tx.fillStyle=cols[m[y][x]];tx.fillRect(x+ox+.05,y+oy+.05,.88,.88);}}
+function htT(){for(var y=0;y<pl.m.length;y++)for(var x=0;x<pl.m[y].length;x++)if(pl.m[y][x]&&(!ar[y+pl.y]||ar[y+pl.y][x+pl.x]!==0))return true;return false;}
+function mgT(){for(var y=0;y<pl.m.length;y++)for(var x=0;x<pl.m[y].length;x++)if(pl.m[y][x])ar[y+pl.y][x+pl.x]=pl.m[y][x];}
+function swT(){
+  outer:for(var y=15;y>=0;y--){
+    for(var x=0;x<10;x++)if(ar[y][x]===0)continue outer;
