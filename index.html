@@ -1,315 +1,135 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>My Profile & Mini Games</title>
-  <style>
-    :root {
-      --bg-main: #1e1f22;
-      --bg-card: #2b2d31;
-      --bg-hover: #35373c;
-      --accent: #5865f2;
-      --accent-hover: #4752c4;
-      --green: #23a55a;
-      --text-main: #f2f3f5;
-      --text-sub: #b5bac1;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Meiryo, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
-    }
-    .container {
-      width: 100%;
-      max-width: 520px;
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-    }
-    /* プロフィールヘッダー */
-    .profile {
-      text-align: center;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #3f4147;
-      margin-bottom: 16px;
-    }
-    .avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #5865f2, #eb459e);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-    .profile h1 { font-size: 1.4rem; margin-bottom: 4px; }
-    .profile p { font-size: 0.9rem; color: var(--text-sub); line-height: 1.4; }
-    .badges { margin-top: 8px; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
-    .badge {
-      background: var(--bg-main);
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 0.75rem;
-      color: #00a8fc;
-      border: 1px solid #3f4147;
-    }
-
-    /* タブメニュー */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      background: var(--bg-main);
-      color: var(--text-sub);
-      border: none;
-      padding: 10px 4px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: white;
-    }
-
-    /* ゲームエリア共通 */
-    .game-section { display: none; text-align: center; }
-    .game-section.active { display: block; }
-    .btn {
-      background: var(--accent);
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-green { background: var(--green); }
-
-    /* 1. ガチャ・おみくじ */
-    .gacha-box {
-      background: var(--bg-main);
-      border-radius: 12px;
-      padding: 24px 16px;
-      margin: 12px 0;
-      min-height: 140px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-    .rarity { font-size: 1.8rem; font-weight: bold; margin-bottom: 6px; }
-    .ssr { color: #ffd700; text-shadow: 0 0 10px rgba(255,215,0,0.6); }
-    .sr { color: #eb459e; }
-    .r { color: #00a8fc; }
-    .n { color: #b5bac1; }
-
-    /* 2. 落ち物パズル（テトリス風） */
-    canvas {
-      background: #111214;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
-      border: 2px solid #3f4147;
-    }
-    .controls {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .ctrl-btn {
-      background: var(--bg-main);
-      color: white;
-      border: 1px solid #3f4147;
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 1.1rem;
-      cursor: pointer;
-      user-select: none;
-    }
-    .ctrl-btn:active { background: var(--accent); }
-
-    /* 4. タイピング */
-    .word-display {
-      font-size: 1.6rem;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin: 16px 0;
-      color: #ffd700;
-    }
-    .typing-input {
-      width: 100%;
-      padding: 12px;
-      font-size: 1.1rem;
-      border-radius: 8px;
-      border: 2px solid var(--accent);
-      background: var(--bg-main);
-      color: white;
-      text-align: center;
-      outline: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>tubasa82ytplot // ARCADE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:radial-gradient(circle at top,#1a1b3a 0%,#090a10 70%);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px}
+.card{width:100%;max-width:480px;background:rgba(20,22,36,.85);backdrop-filter:blur(16px);border:1px solid rgba(99,102,241,.45);border-radius:24px;padding:22px;box-shadow:0 0 40px rgba(88,101,242,.25)}
+.prof{text-align:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:16px}
+.av-wrap{position:relative;display:inline-block;margin-bottom:8px}
+.av{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#00f5d4,#5865f2,#ff007f);display:flex;align-items:center;justify-content:center;font-size:1.9rem;box-shadow:0 0 20px rgba(0,245,212,.5);border:2px solid #fff}
+.status{position:absolute;bottom:2px;right:2px;width:15px;height:15px;background:#23a55a;border:3px solid #141624;border-radius:50%}
+.prof h1{font-size:1.35rem;letter-spacing:1px;background:linear-gradient(90deg,#fff,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.prof p{font-size:.8rem;color:#94a3b8;line-height:1.4}
+.badges{margin-top:8px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.badge{background:rgba(88,101,242,.15);padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:bold;color:#38bdf8;border:1px solid rgba(56,189,248,.4)}
+.dc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:9px 18px;background:linear-gradient(135deg,#5865f2,#4752c4);color:#fff;text-decoration:none;border-radius:12px;font-size:.8rem;font-weight:bold;border:1px solid rgba(255,255,255,.2);box-shadow:0 4px 15px rgba(88,101,242,.5)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:16px;background:rgba(0,0,0,.35);padding:5px;border-radius:12px}
+.tab{background:transparent;color:#94a3b8;border:none;padding:9px 2px;border-radius:8px;font-size:.68rem;font-weight:bold;cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(135deg,#5865f2,#8b5cf6);color:#fff;box-shadow:0 3px 12px rgba(88,101,242,.5)}
+.sec{display:none;text-align:center}
+.sec.active{display:block}
+.btn{background:linear-gradient(135deg,#5865f2,#6366f1);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-size:.88rem;font-weight:bold;cursor:pointer;margin-top:10px;box-shadow:0 4px 12px rgba(99,102,241,.4);width:100%}
+.btn-half{width:auto;margin:10px 4px 0}
+.btn-g{background:linear-gradient(135deg,#10b981,#059669)}
+.gbox{background:rgba(10,12,20,.85);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;margin:10px 0;min-height:120px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.ur{color:#ffd700;text-shadow:0 0 10px #ffd700;font-size:1.3rem}
+.ssr{color:#f472b6;text-shadow:0 0 8px #f472b6;font-size:1.2rem}
+.sr{color:#38bdf8;font-size:1.1rem}
+.r{color:#4ade80;font-size:1rem}
+.n{color:#94a3b8}
+canvas{background:#090a10;border-radius:10px;display:block;margin:0 auto;border:1px solid rgba(99,102,241,.5)}
+.ctrls{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.cbtn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);padding:10px 14px;border-radius:10px;font-size:.95rem;cursor:pointer}
+.hud{font-size:.85rem;font-weight:bold;color:#38bdf8;margin-bottom:8px}
+.word{font-size:1.5rem;font-weight:800;letter-spacing:2px;margin:14px 0;color:#00f5d4}
+.inp{width:100%;padding:10px;font-size:.85rem;border-radius:10px;border:1px solid #3f4147;background:rgba(0,0,0,.5);color:#fff;margin-bottom:8px;outline:none}
+.inp:focus{border-color:#00f5d4}
+.tinp{text-align:center;font-size:1.05rem;border:2px solid #5865f2}
+.wh-box{text-align:left;background:rgba(0,0,0,.25);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.wh-lbl{font-size:.72rem;color:#94a3b8;display:block;margin-bottom:4px;font-weight:bold}
+.wh-row{display:flex;gap:8px;align-items:center}
+.wh-res{margin-top:8px;font-size:.8rem;min-height:20px;text-align:center;font-weight:bold}
+</style>
 </head>
 <body>
-
-<div class="container">
-  <!-- 自己紹介エリア -->
-  <div class="profile">
-    <div class="avatar">🎮</div>
+<div class="card">
+  <div class="prof">
+    <div class="av-wrap"><div class="av">⚡</div><div class="status"></div></div>
     <h1>tubasa82ytplot</h1>
-    <p>ゲーム開発・動画投稿・プログラミングが好きです！<br>下のタブからミニゲームで遊べます。</p>
-    <div class="badges">
-      <span class="badge">✓ Discord Verified</span>
-      <span class="badge">Game Dev</span>
-      <span class="badge">YouTube</span>
-    </div>
+    <p>CREATOR // GAMER // DEVELOPER<br>ミニゲーム＆Discordツール集</p>
+    <div class="badges"><span class="badge">✓ DISCORD VERIFIED</span><span class="badge">★ PRO ARCADE</span></div>
+    <a class="dc-btn" href="https://discord.com" target="_blank" rel="noopener">💬 サイト主のDiscordプロフィールを見る</a>
   </div>
-
-  <!-- ゲーム切り替えタブ -->
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('gacha', this)">🎰 ガチャ</button>
-    <button class="tab-btn" onclick="switchTab('tetris', this)">🧱 パズル</button>
-    <button class="tab-btn" onclick="switchTab('breakout', this)">🏓 ブロック</button>
-    <button class="tab-btn" onclick="switchTab('typing', this)">⌨️ タイピング</button>
+    <button type="button" class="tab active" data-t="gacha">🎰ガチャ</button>
+    <button type="button" class="tab" data-t="tetris">🧱パズル</button>
+    <button type="button" class="tab" data-t="breakout">🏓ブロック</button>
+    <button type="button" class="tab" data-t="typing">⌨️タイピング</button>
+    <button type="button" class="tab" data-t="webhook">📡Webhook</button>
   </div>
-
-  <!-- 1. ガチャ・おみくじ -->
-  <div id="gacha" class="game-section active">
-    <h3>✨ 運試しガチャ＆おみくじ ✨</h3>
-    <div class="gacha-box" id="gacha-result">
-      <p style="color: var(--text-sub);">ボタンを押してガチャを引こう！</p>
+  <div id="gacha" class="sec active">
+    <div class="hud">CYBER GACHA & FORTUNE</div>
+    <div class="gbox" id="gres"><p style="color:#64748b">ボタンを押して運命を引け！</p></div>
+    <div style="font-size:.78rem;color:#94a3b8">TOTAL PULLS: <span id="gcnt" style="color:#fff;font-weight:bold">0</span></div>
+    <button type="button" class="btn btn-half" id="g1">1回召喚</button>
+    <button type="button" class="btn btn-half btn-g" id="g10">10連召喚</button>
+  </div>
+  <div id="tetris" class="sec">
+    <div class="hud">SCORE: <span id="tscr">0</span></div>
+    <canvas id="tc" width="200" height="340"></canvas>
+    <div class="ctrls">
+      <button type="button" class="cbtn" id="tl">◀</button>
+      <button type="button" class="cbtn" id="tr">↻</button>
+      <button type="button" class="cbtn" id="td">▼</button>
+      <button type="button" class="cbtn" id="tri">▶</button>
     </div>
-    <p style="font-size: 0.85rem; color: var(--text-sub);">引いた回数: <span id="gacha-count">0</span>回</p>
-    <button class="btn" onclick="drawGacha()">1回引く！</button>
-    <button class="btn btn-green" onclick="drawGacha10()">10連ガチャ！</button>
+    <button type="button" class="btn btn-half" id="ts">GAME START</button>
   </div>
-
-  <!-- 2. 落ち物パズル -->
-  <div id="tetris" class="game-section">
-    <p style="margin-bottom: 6px;">スコア: <span id="tetris-score">0</span></p>
-    <canvas id="tetris-canvas" width="200" height="360"></canvas>
-    <div class="controls">
-      <button class="ctrl-btn" onclick="playerMove(-1)">◀</button>
-      <button class="ctrl-btn" onclick="playerRotate()">回転</button>
-      <button class="ctrl-btn" onclick="playerDrop()">▼</button>
-      <button class="ctrl-btn" onclick="playerMove(1)">▶</button>
+  <div id="breakout" class="sec">
+    <div class="hud">SCORE: <span id="bscr">0</span></div>
+    <canvas id="bc" width="300" height="320"></canvas>
+    <button type="button" class="btn btn-half" id="bs">GAME START</button>
+  </div>
+  <div id="typing" class="sec">
+    <div class="hud">TIME: <span id="ttime">30</span>s // SCORE: <span id="tyscr">0</span></div>
+    <div class="word" id="tword">READY?</div>
+    <input type="text" id="tinp" class="inp tinp" placeholder="TYPE HERE..." disabled>
+    <button type="button" class="btn btn-half" id="tys">START TYPING</button>
+  </div>
+  <div id="webhook" class="sec">
+    <div class="hud">CUSTOM WEBHOOK SENDER</div>
+    <div class="wh-box">
+      <label class="wh-lbl">1. Webhook URL（必須）</label>
+      <input type="url" id="wh-url" class="inp" placeholder="https://discord.com...">
+      <div class="wh-row">
+        <div style="flex:1"><label class="wh-lbl">2. 送信者名（任意）</label><input type="text" id="wh-name" class="inp" placeholder="例: お知らせBot"></div>
+        <div style="flex:1"><label class="wh-lbl">3. アイコンURL（任意）</label><input type="url" id="wh-av" class="inp" placeholder="https://..."></div>
+      </div>
+      <label class="wh-lbl">4. 通常メッセージ本文</label>
+      <textarea id="wh-msg" class="inp" rows="2" placeholder="ここに送りたいメッセージを入力..."></textarea>
+      <label class="wh-lbl">5. 埋め込み（Embed）設定（任意）</label>
+      <input type="text" id="wh-etitle" class="inp" placeholder="埋め込みタイトル（例: 重要なお知らせ）">
+      <textarea id="wh-edesc" class="inp" rows="2" placeholder="埋め込みの詳しい説明文..."></textarea>
+      <div class="wh-row">
+        <span class="wh-lbl" style="margin:0">枠線の色:</span>
+        <input type="color" id="wh-color" value="#5865f2" style="border:none;background:none;width:36px;height:28px;cursor:pointer">
+      </div>
     </div>
-    <button class="btn" onclick="startTetris()">スタート / リセット</button>
-  </div>
-
-  <!-- 3. ブロック崩し -->
-  <div id="breakout" class="game-section">
-    <p style="margin-bottom: 6px;">スコア: <span id="breakout-score">0</span>（左右ドラッグ/矢印キーで操作）</p>
-    <canvas id="breakout-canvas" width="320" height="360"></canvas>
-    <button class="btn" onclick="startBreakout()">ゲーム開始</button>
-  </div>
-
-  <!-- 4. タイピングゲーム -->
-  <div id="typing" class="game-section">
-    <p>残り時間: <span id="type-time">30</span>秒 | スコア: <span id="type-score">0</span></p>
-    <div class="word-display" id="type-word">READY?</div>
-    <input type="text" id="type-input" class="typing-input" placeholder="ここに入力してスタート" disabled>
-    <br>
-    <button class="btn" onclick="startTyping()">タイピング開始</button>
+    <button type="button" class="btn" id="wh-send">🚀 Discordへ送信する</button>
+    <div id="wh-res" class="wh-res"></div>
   </div>
 </div>
-
 <script>
-  // タブ切り替え
-  function switchTab(id, btn) {
-    document.querySelectorAll('.game-section').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-  }
-
-  // ==================== 1. ガチャ ====================
-  let gachaCount = 0;
-  const items = [
-    { rarity: "UR【超激レア】", name: "伝説のゲーミングPC ＆ 大吉！", rate: 3, cls: "ssr" },
-    { rarity: "SSR【激レア】", name: "黄金のコントローラー ＆ 中吉！", rate: 12, cls: "ssr" },
-    { rarity: "SR【レア】", name: "光るキーボード ＆ 小吉！", rate: 25, cls: "sr" },
-    { rarity: "R【ノーマル+】", name: "エナジードリンク ＆ 吉", rate: 30, cls: "r" },
-    { rarity: "N【ノーマル】", name: "ただの石ころ ＆ 末吉", rate: 30, cls: "n" }
-  ];
-  function rollOne() {
-    gachaCount++;
-    const rand = Math.random() * 100;
-    let sum = 0;
-    for (let item of items) {
-      sum += item.rate;
-      if (rand < sum) return item;
-    }
-    return items[items.length - 1];
-  }
-  function drawGacha() {
-    const res = rollOne();
-    document.getElementById('gacha-count').textContent = gachaCount;
-    document.getElementById('gacha-result').innerHTML = `
-      <div class="rarity ${res.cls}">${res.rarity}</div>
-      <div>${res.name}</div>
-    `;
-  }
-  function drawGacha10() {
-    let html = '<div style="text-align:left; font-size:0.85rem; width:100%;">';
-    for (let i = 0; i < 10; i++) {
-      const res = rollOne();
-      html += `<div><span class="${res.cls}"><b>${res.rarity}</b></span> : ${res.name}</div>`;
-    }
-    html += '</div>';
-    document.getElementById('gacha-count').textContent = gachaCount;
-    document.getElementById('gacha-result').innerHTML = html;
-  }
-
-  // ==================== 2. 落ち物パズル ====================
-  const tCanvas = document.getElementById('tetris-canvas');
-  const tCtx = tCanvas.getContext('2d');
-  tCtx.scale(20, 20);
-  const colors = [null, '#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ff924c', '#00f5d4'];
-  let arena = Array.from({length: 18}, () => Array(10).fill(0));
-  let player = { pos: {x: 3, y: 0}, matrix: null, score: 0 };
-  let dropCounter = 0, lastTime = 0, tReq = null;
-
-  function createPiece(type) {
-    if (type === 'T') return [[0,1,0],[1,1,1],[0,0,0]];
-    if (type === 'O') return [[2,2],[2,2]];
-    if (type === 'L') return [[0,0,3],[3,3,3],[0,0,0]];
-    if (type === 'J') return [[4,0,0],[4,4,4],[0,0,0]];
-    if (type === 'I') return [[0,5,0,0],[0,5,0,0],[0,5,0,0],[0,5,0,0]];
-    if (type === 'S') return [[0,6,6],[6,6,0],[0,0,0]];
-    if (type === 'Z') return [[7,7,0],[0,7,7],[0,0,0]];
-  }
-  function drawMatrix(matrix, offset) {
-    matrix.forEach((row, y) => {
-      row.forEach((val, x) => {
-        if (val !== 0) {
-          tCtx.fillStyle = colors[val];
-          tCtx.fillRect(x + offset.x, y + offset.y, 0.9, 0.9);
-        }
-      });
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('active');});
+      document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+      document.getElementById(b.getAttribute('data-t')).classList.add('active');
+      b.classList.add('active');
     });
-  }
-  function collide(arena, player) {
-    const [m, o] = [player.matrix, player.pos];
-    for (let y = 0; y < m.length; ++y) {
-      for (let x = 0; x < m[y].length; ++x) {
+  });
+
+  var gc=0,its=[{r:"UR【神引き】",n:"量子ゲーミングPC ＆ 超大吉！",p:3,c:"ur"},{r:"SSR【超激レア】",n:"ネオンキーボード ＆ 大吉！",p:12,c:"ssr"},{r:"SR【激レア】",n:"光るヘッドセット ＆ 中吉！",p:25,c:"sr"},{r:"R【レア】",n:"サイバーエナジー ＆ 吉",p:30,c:"r"},{r:"N【ノーマル】",n:"ただのケーブル ＆ 末吉",p:30,c:"n"}];
+  function ro(){gc++;var x=Math.random()*100,s=0;for(var i=0;i<its.length;i++){s+=its[i].p;if(x<s)return its[i];}return its[4];}
+  function dg(n){var h=n>1?'<div style="text-align:left;font-size:.78rem;width:100%;line-height:1.5">':'';for(var i=0;i<n;i++){var res=ro();h+=n>1?'<div><b class="'+res.c+'" style="font-size:.82rem">'+res.r+'</b> : '+res.n+'</div>':'<b class="'+res.c+'">'+res.r+'</b><div style="margin-top:6px">'+res.n+'</div>';}document.getElementById('gcnt').textContent=gc;document.getElementById('gres').innerHTML=h+(n>1?'</div>':'');}
+  document.getElementById('g1').addEventListener('click',function(){dg(1);});
+  document.getElementById('g10').addEventListener('click',function(){dg(10);});
+
+  var tc=document.getElementById('tc'),tx=tc.getContext('2d');tx.scale(20,20);
+  var cols=[null,'#ff007f','#ffd700','#00f5d4','#38bdf8','#a855f7','#fb923c','#4ade80'];
+  var ar=Array.from({length:17},function(){return Array(10).fill(0);}),pl={pos:{x:3,y:0},m:null,s:0},dc=0,lt=0,tq=null;
